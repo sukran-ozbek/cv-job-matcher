@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CvJobMatcher.Api/CvJobMatcher.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CvJobMatcher.IntegrationTests/CvJobMatcher.IntegrationTests.csproj" />
+    <Project Path="tests/CvJobMatcher.UnitTests/CvJobMatcher.UnitTests.csproj" />
+  </Folder>
+</Solution>
