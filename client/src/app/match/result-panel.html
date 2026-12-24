@@ -1,0 +1,54 @@
+<section class="card result" aria-live="polite">
+  <header class="result-head">
+    <app-score-gauge [score]="result().score" />
+    <div>
+      <p class="source" [class.mock]="response().source === 'mock'">{{ sourceLabel() }}</p>
+      <p class="summary">{{ result().summary }}</p>
+    </div>
+  </header>
+
+  <div class="skills">
+    <div>
+      <h3>
+        Matched skills <span class="count">{{ result().matchedSkills.length }}</span>
+      </h3>
+      @if (result().matchedSkills.length) {
+        <ul class="chips" aria-label="Matched skills">
+          @for (skill of result().matchedSkills; track skill) {
+            <li class="chip good">{{ skill }}</li>
+          }
+        </ul>
+      } @else {
+        <p class="muted">None found.</p>
+      }
+    </div>
+    <div>
+      <h3>
+        Missing skills <span class="count">{{ result().missingSkills.length }}</span>
+      </h3>
+      @if (result().missingSkills.length) {
+        <ul class="chips" aria-label="Missing skills">
+          @for (skill of result().missingSkills; track skill) {
+            <li class="chip bad">{{ skill }}</li>
+          }
+        </ul>
+      } @else {
+        <p class="muted">Nothing missing.</p>
+      }
+    </div>
+  </div>
+
+  <div class="suggestions">
+    <div class="suggestions-head">
+      <h3>Suggestions for your CV</h3>
+      <button type="button" class="ghost" (click)="copySuggestions()">
+        {{ copied() ? 'Copied' : 'Copy' }}
+      </button>
+    </div>
+    <ol>
+      @for (tip of result().suggestions; track $index) {
+        <li>{{ tip }}</li>
+      }
+    </ol>
+  </div>
+</section>

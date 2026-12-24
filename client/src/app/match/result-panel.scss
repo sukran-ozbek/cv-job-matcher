@@ -1,0 +1,92 @@
+.result-head {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+
+  @media (max-width: 560px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.source {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+
+  &.mock {
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+}
+
+.summary {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 0 0 0.6rem;
+}
+
+.count {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chip {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+
+  &.good {
+    background: var(--good-soft);
+    color: var(--good);
+  }
+
+  &.bad {
+    background: var(--bad-soft);
+    color: var(--bad);
+  }
+}
+
+.suggestions {
+  margin-top: 1.5rem;
+
+  ol {
+    margin: 0;
+    padding-left: 1.2rem;
+    line-height: 1.6;
+  }
+}
+
+.suggestions-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

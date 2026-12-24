@@ -1,0 +1,109 @@
+.intro {
+  h1 {
+    margin: 0 0 0.4rem;
+    font-size: 1.8rem;
+  }
+
+  p {
+    margin: 0 0 0.6rem;
+  }
+}
+
+.mode {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: var(--surface-2);
+  color: var(--muted);
+
+  &.live {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1.2rem 0;
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.label {
+  font-weight: 600;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 220px;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+
+  &.bad {
+    color: var(--bad);
+  }
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.privacy {
+  font-size: 0.8rem;
+}
+
+.error {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.notice {
+  color: var(--warn);
+}
+
+.skeleton {
+  .bar {
+    height: 14px;
+    margin: 0.8rem 0;
+    width: 60%;
+    border-radius: 7px;
+    background: linear-gradient(90deg, var(--surface-2), var(--border), var(--surface-2));
+    background-size: 200% 100%;
+    animation: shimmer 1.2s infinite;
+
+    &.wide {
+      width: 90%;
+    }
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

@@ -1,0 +1,96 @@
+<header class="intro">
+  <h1>How well does your CV fit the job?</h1>
+  <p class="muted">
+    Paste a CV and a job ad to get a match score, the skills you have and miss, and concrete edits
+    for your CV.
+  </p>
+  @if (store.status(); as status) {
+    <p class="mode" [class.live]="status.mode === 'live'">
+      @if (status.mode === 'live') {
+        Live: {{ status.model }}
+        @if (store.remainingToday() !== null) {
+          · {{ store.remainingToday() }} of {{ status.dailyLimitPerVisitor }} free analyses left
+          today
+        }
+      } @else {
+        Mock mode: no API key set, results come from simple keyword matching
+      }
+    </p>
+  }
+</header>
+
+@if (store.samples().length) {
+  <div class="samples" role="group" aria-label="Try a sample">
+    <span class="muted">Try a made-up sample:</span>
+    @for (sample of store.samples(); track sample.id) {
+      <button type="button" class="ghost" [title]="sample.description" (click)="useSample(sample)">
+        {{ sample.title }}
+      </button>
+    }
+  </div>
+}
+
+<form class="inputs" [formGroup]="form" (ngSubmit)="submit()">
+  <label class="field">
+    <span class="label">CV</span>
+    <textarea
+      formControlName="cv"
+      rows="14"
+      placeholder="Paste the CV as plain text"
+      [attr.aria-invalid]="outOfRange(cvLength())"
+      aria-describedby="cv-hint"
+    ></textarea>
+    <span id="cv-hint" class="hint" [class.bad]="outOfRange(cvLength())">{{
+      hint(cvLength())
+    }}</span>
+  </label>
+
+  <label class="field">
+    <span class="label">Job ad</span>
+    <textarea
+      formControlName="job"
+      rows="14"
+      placeholder="Paste the job ad"
+      [attr.aria-invalid]="outOfRange(jobLength())"
+      aria-describedby="job-hint"
+    ></textarea>
+    <span id="job-hint" class="hint" [class.bad]="outOfRange(jobLength())">{{
+      hint(jobLength())
+    }}</span>
+  </label>
+
+  <div class="actions">
+    <button type="submit" class="primary" [disabled]="!canSubmit()">
+      @if (store.loading()) {
+        <span class="spinner" aria-hidden="true"></span> Comparing…
+      } @else {
+        Compare
+      }
+    </button>
+    <button type="button" class="ghost" (click)="clear()" [disabled]="store.loading()">
+      Clear
+    </button>
+    <span class="muted privacy">Texts are sent for this analysis only and are not stored.</span>
+  </div>
+</form>
+
+@if (store.error(); as error) {
+  <p class="card error" role="alert">{{ error }}</p>
+}
+
+@if (store.outOfAllowance()) {
+  <p class="card notice" role="status">
+    You've used today's free analyses. The limit keeps this public demo affordable; it resets at
+    midnight UTC.
+  </p>
+}
+
+@if (store.loading()) {
+  <section class="card skeleton" aria-busy="true" aria-label="Comparing">
+    <div class="bar wide"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+  </section>
+} @else if (store.response(); as response) {
+  <app-result-panel [response]="response" />
+}
