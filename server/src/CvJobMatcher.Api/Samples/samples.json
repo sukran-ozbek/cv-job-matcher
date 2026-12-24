@@ -9,7 +9,7 @@
   {
     "id": "frontend-partial",
     "title": "Frontend developer → Full Stack Developer",
-    "description": "Strong front end, thin back end.",
+    "description": "Strong front end, no .NET back end yet.",
     "cv": "Taro Venn\nFrontend Developer\n\nSUMMARY\nFrontend developer with 3 years of experience building dashboards and admin panels in Angular and TypeScript. I care about accessible, fast interfaces.\n\nEXPERIENCE\nFrontend Developer, Adventure Works Analytics (2022 to present)\n- Built the customer analytics dashboard in Angular with RxJS and reusable chart components.\n- Reduced the main bundle size by 35% with lazy-loaded routes.\n- Worked with designers in Figma to build a shared component set used by three teams.\n- Wrote unit tests with Jest for form and table components.\n\nJunior Web Developer, Litware Studio (2021 to 2022)\n- Built marketing sites with HTML, SCSS and JavaScript.\n- Connected forms to a small Node.js API.\n\nSKILLS\nAngular, TypeScript, JavaScript, RxJS, HTML, SCSS, Jest, Figma, Git\n\nLANGUAGES\nEnglish (good)",
     "job": "Full Stack Developer (Angular + .NET), Tailspin Health\n\nJoin a small product team that builds scheduling software for clinics.\n\nYou will\n- Build features end to end: Angular front end, ASP.NET Core back end.\n- Design REST APIs and SQL Server database tables.\n- Take part in code review and sprint planning.\n\nRequirements\n- 2+ years with Angular and TypeScript\n- Experience with C# and ASP.NET Core\n- SQL Server or another relational database\n- Git and unit testing\n\nNice to have\n- Azure\n- Docker\n- Agile / Scrum experience"
   },
