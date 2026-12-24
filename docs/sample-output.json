@@ -1,0 +1,32 @@
+{
+  "source": "mock",
+  "result": {
+    "score": 92,
+    "summary": "Mock mode: the CV mentions 12 of the 14 skills this job ad asks for, which makes it a strong match. The main gap is Kubernetes, RabbitMQ.",
+    "matchedSkills": [
+      ".NET",
+      "REST APIs",
+      "C#",
+      "ASP.NET Core",
+      "PostgreSQL",
+      "Entity Framework Core",
+      "Redis",
+      "CI/CD",
+      "Unit testing",
+      "Docker",
+      "English",
+      "Agile / Scrum"
+    ],
+    "missingSkills": [
+      "Kubernetes",
+      "RabbitMQ"
+    ],
+    "suggestions": [
+      "If you have worked with Kubernetes, add a bullet that says where and what you built with it.",
+      "If you have worked with RabbitMQ, add a bullet that says where and what you built with it.",
+      "Name .NET, REST APIs, C# in your summary, since this job asks for them.",
+      "Add a number to your strongest bullet (users, speed, time saved) so the impact is clear."
+    ]
+  },
+  "remainingToday": null
+}
