@@ -13,6 +13,8 @@ into a strict JSON schema, every field is validated again on the server, a malfo
 once and never shown half-finished, the pasted texts can't rewrite the instructions, and a public demo
 can't run up the bill. It also runs with **no API key at all**, in a mock mode that CI uses too.
 
+**Live demo:** https://cv-job-matcher-ecru.vercel.app (mock mode, no API key)
+
 <!-- Screenshot: the result for the first sample. Save it as docs/screenshot.png and uncomment:
 ![Result for a sample CV and job ad](docs/screenshot.png)
 -->
